@@ -1,0 +1,23 @@
+Licenses of the software inside HaxBoost
+
+node-haxball-client.txt  The project HaxBoost is based on. MIT, Copyright (c) 2025 wxyz-abcd.
+                         https://github.com/wxyz-abcd/node-haxball-client
+librerias.txt            node-haxball (MIT, Copyright (c) 2022 wxyz-abcd) and the other libraries.
+pixijs.txt               PixiJS, which draws the game. MIT.
+pixelify-sans.txt        The pixel font. SIL Open Font License 1.1.
+nw-updater.txt           The updater's code (turned off). MIT.
+nwjs.txt                 NW.js 0.110.1, which runs the app. https://nwjs.io
+nodejs.txt               Node.js 25.8.2, inside NW.js.
+chromium.txt             Chromium 147 and everything inside it, ffmpeg included.
+
+Source code of the parts whose license asks to say where it is
+node-datachannel 0.25.0 (MPL 2.0, not modified)
+  https://github.com/murat-dogan/node-datachannel/tree/v0.25.0
+libdatachannel, inside it (MPL 2.0, not modified)
+  https://github.com/paullouisageneau/libdatachannel
+ffmpeg.dll (LGPL 2.1 or later, not modified, as distributed with NW.js 0.110.1)
+  https://github.com/nwjs/chromium.src and https://chromium.googlesource.com/chromium/third_party/ffmpeg
+  It is a separate file: you can replace it with your own build.
+
+HaxBall and its original sounds and images belong to Mario Carbajal (basro). HaxBoost is not
+official nor affiliated with HaxBall.
