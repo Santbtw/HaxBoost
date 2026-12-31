@@ -26,6 +26,17 @@ jobs:
     timeout-minutes: 358
     steps:
       - run: |
+          cat > saludo.json <<'FIN'
+          {
+            "embeds": [
+              {
+                "title": "Feliz año nuevo 🎆",
+                "color": 16678937,
+                "description": "Gracias por estar acá desde el principio, antes de que saliera.\n\nQue el 2027 les traiga goles en el último segundo, pocos palos y buena gente para jugar.\n\nY arrancamos el año con lo que prometimos: **HaxBoost ya está**. Lo tienen acá abajo 👇"
+              }
+            ]
+          }
+          FIN
           cat > anuncio.json <<'FIN'
           {
             "embeds": [
@@ -33,7 +44,7 @@ jobs:
                 "title": "Salió HaxBoost 🟠",
                 "url": "https://github.com/Santbtw/HaxBoost/releases/latest",
                 "color": 16678937,
-                "description": "Un cliente de HaxBall para Windows, gratis, hecho por jugadores, para jugadores.\n\n⬇️ **Bajalo acá:** https://github.com/Santbtw/HaxBoost/releases/latest\n\n**Cómo instalarlo**\n1. Bajá el archivo `HaxBoost-0.4.0-beta.zip`.\n2. Descomprimilo entero: clic derecho > Extraer todo.\n3. Abrí `HaxBoost.exe`.\n\nSi Windows dice \"protegió su PC\", es porque el programa es nuevo y no tiene firma paga: **Más información > Ejecutar de todas formas**. Bajalo solo de ese enlace.\n\n**Lo primero que te conviene hacer:** cuando te ofrezca \"Probar mi PC\", decile que sí. Son 2 minutos y te dice qué configuración le va mejor a la tuya.\n\nEs una beta, así que algo puede fallar. Si te pasa, contalo acá con una captura, tu placa de video y la versión. Nunca le pases tu auth a nadie, tampoco a nosotros.\n\nNos vemos en la cancha. Feliz año 🎆"
+                "description": "Un cliente de HaxBall para Windows, gratis, hecho por jugadores, para jugadores.\n\n⬇️ **Bajalo acá:** https://github.com/Santbtw/HaxBoost/releases/latest\n\n**Cómo instalarlo**\n1. Bajá el archivo `HaxBoost-0.4.0-beta.zip`.\n2. Descomprimilo entero: clic derecho > Extraer todo.\n3. Abrí `HaxBoost.exe`.\n\nSi Windows dice \"protegió su PC\", es porque el programa es nuevo y no tiene firma paga: **Más información > Ejecutar de todas formas**. Bajalo solo de ese enlace.\n\n**Lo primero que te conviene hacer:** cuando te ofrezca \"Probar mi PC\", decile que sí. Son 2 minutos y te dice qué configuración le va mejor a la tuya.\n\nEs una beta, así que algo puede fallar. Si te pasa, contalo acá con una captura, tu placa de video y la versión. Nunca le pases tu auth a nadie, tampoco a nosotros.\n\nNos vemos en la cancha."
               }
             ]
           }
@@ -149,7 +160,8 @@ jobs:
           FIN
           cat > lanzar.mjs <<'FIN'
           // Publica HaxBoost el 1/1/2027 a las 00:00 (UTC-3). Orden:
-          // version oficial en GitHub > anuncio > FAQ > canal de download visible > aviso de la version ahi.
+          // version oficial en GitHub > saludo de fin de anio (@everyone) y anuncio > canal de FAQ visible y FAQ >
+          // canal de download visible y aviso de la version ahi (@everyone).
           // Se puede correr de nuevo: lo que ya esta hecho no se repite.
           import { readFileSync } from "node:fs";
 
@@ -175,9 +187,10 @@ jobs:
           const VER = 1n << 10n, ESCRIBIR = 1n << 11n, HISTORIAL = 1n << 16n, ADMIN = 1n << 3n;
 
           const texto = (f) => readFileSync(new URL(f, import.meta.url), "utf8").replace(/\r\n/g, "\n").trim();
+          const SALUDO = { content: "@everyone", embeds: JSON.parse(texto("saludo.json")).embeds };
           const ANUNCIO = { embeds: JSON.parse(texto("anuncio.json")).embeds };
           const FAQ = { embeds: JSON.parse(texto("faq.json")).embeds };
-          const VERSION = { embeds: JSON.parse(texto("version.json")).embeds };
+          const VERSION = { content: "@everyone", embeds: JSON.parse(texto("version.json")).embeds };
           const NOTAS = texto("version.md");
 
           const dormir = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -230,7 +243,9 @@ jobs:
               log(`#${c.name} (${clave}): la gente ${ve ? "lo ve" : "NO lo ve"} y ${escribe ? "PUEDE escribir" : "no puede escribir"}.`);
             }
 
-            const version = await github("GET", `/repos/${REPO}/releases/tags/${TAG}`);
+            const version = await github("GET", `/repos/${REPO}/releases/tags/${TAG}`).catch((e) => {
+              throw /: 404 /.test(e.message) ? new Error(`Falta publicar la version ${TAG} en GitHub (o quedo como borrador).`) : e;
+            });
             if (version.assets?.[0]?.digest !== SHA) throw new Error(`El ZIP de ${TAG} no es el esperado.`);
             log(`${TAG}: el ZIP es el correcto. ${version.prerelease ? "Todavia es version de prueba." : "Ya es oficial."}`);
             return { yo, canales, version };
@@ -244,9 +259,24 @@ jobs:
               return log(`#${canal.name}: ya estaba publicado, no se repite.`);
             }
             await discord("POST", `/channels/${canal.id}/messages`, {
-              ...cuerpo, allowed_mentions: { parse: [] }, nonce: `${MODO}-${clave}-${process.env.GITHUB_RUN_ID || 0}`.slice(0, 25), enforce_nonce: true,
+              ...cuerpo, allowed_mentions: { parse: MODO === "lanzar" && cuerpo.content ? ["everyone"] : [] }, nonce: `${MODO}-${clave}-${process.env.GITHUB_RUN_ID || 0}`.slice(0, 25), enforce_nonce: true,
             });
             log(`#${canal.name}: publicado (${clave}).`);
+          }
+
+          // Borra lo que dejo el ensayo. Solo mensajes del bot, de antes de las 00:00.
+          async function limpiar(yo, canal) {
+            for (const m of await discord("GET", `/channels/${canal.id}/messages?limit=100`)) {
+              if (m.author.id === yo.id && Date.parse(m.timestamp) < HORA) await discord("DELETE", `/channels/${canal.id}/messages/${m.id}`);
+            }
+          }
+
+          async function abrir(canal) {
+            const { allow, deny } = permisosDeTodos(canal);
+            await discord("PUT", `/channels/${canal.id}/permissions/${SERVIDOR}`, {
+              type: 0, allow: String((allow | VER | HISTORIAL) & ~ESCRIBIR), deny: String((deny & ~(VER | HISTORIAL)) | ESCRIBIR),
+            });
+            log(`#${canal.name}: ahora lo ven todos (solo lectura).`);
           }
 
           async function ensayo() {
@@ -255,11 +285,14 @@ jobs:
             await github("PATCH", `/repos/${REPO}/releases/${version.id}`, { name: version.name });
             log("GitHub deja editar la version.");
             const d = canales.download;
-            if (!(permisosDeTodos(d).deny & VER)) throw new Error(`#${d.name} no esta oculto para @everyone: no muestro el ensayo ahi. Ocultalo y proba de nuevo.`);
+            for (const c of [d, canales.faq]) {
+              if (!(permisosDeTodos(c).deny & VER)) throw new Error(`#${c.name} no esta oculto para @everyone: no muestro el ensayo ahi. Ocultalo y proba de nuevo.`);
+            }
+            await mandar(yo, d, SALUDO, "saludo");
             await mandar(yo, d, ANUNCIO, "anuncio");
-            await mandar(yo, d, FAQ, "faq");
+            await mandar(yo, canales.faq, FAQ, "faq");
             await mandar(yo, d, VERSION, "version");
-            log(`ENSAYO OK. Mira los tres mensajes en #${d.name}. Se borran solos antes de abrir el canal.`);
+            log(`ENSAYO OK. Mira #${d.name} (saludo, anuncio y version) y #${canales.faq.name}. Se borran solos a las 00:00.`);
           }
 
           async function lanzar() {
@@ -279,25 +312,27 @@ jobs:
             }
             log(`${TAG} ya es la version oficial.`);
 
+            await mandar(yo, canales.anuncio, SALUDO, "saludo");
             await mandar(yo, canales.anuncio, ANUNCIO, "anuncio");
+            await limpiar(yo, canales.faq);
             await mandar(yo, canales.faq, FAQ, "faq");
-
+            await abrir(canales.faq);
             const d = canales.download;
-            for (const m of await discord("GET", `/channels/${d.id}/messages?limit=100`)) {
-              if (m.author.id === yo.id && Date.parse(m.timestamp) < HORA) await discord("DELETE", `/channels/${d.id}/messages/${m.id}`);
-            }
-            const { allow, deny } = permisosDeTodos(d);
-            await discord("PUT", `/channels/${d.id}/permissions/${SERVIDOR}`, {
-              type: 0, allow: String((allow | VER | HISTORIAL) & ~ESCRIBIR), deny: String((deny & ~(VER | HISTORIAL)) | ESCRIBIR),
-            });
-            log(`#${d.name}: ahora lo ven todos (solo lectura).`);
+            await limpiar(yo, d);
+            await abrir(d); // antes del aviso: el @everyone solo le llega a quien ya ve el canal
             await mandar(yo, d, VERSION, "version");
             log("LANZADO.");
           }
 
-          if (MODO === "ensayo") await ensayo();
-          else if (MODO === "lanzar") await lanzar();
-          else throw new Error("MODO tiene que ser ensayo o lanzar.");
+          try {
+            if (MODO === "ensayo") await ensayo();
+            else if (MODO === "lanzar") await lanzar();
+            else throw new Error("MODO tiene que ser ensayo o lanzar.");
+          } catch (e) {
+            // Asi GitHub muestra el motivo arriba de todo, sin abrir el registro.
+            console.log(`::error::${e.message.replace(/\s+/g, " ")}`);
+            process.exitCode = 1;
+          }
           FIN
           node lanzar.mjs
         env:
