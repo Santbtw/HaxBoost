@@ -26,25 +26,17 @@ jobs:
     timeout-minutes: 358
     steps:
       - run: |
-          cat > anuncio.txt <<'FIN'
-          **Salió HaxBoost** 🟠
-
-          Un cliente de HaxBall para Windows, gratis, hecho por jugadores, para jugadores.
-
-          ⬇️ **Bajalo acá:** https://github.com/Santbtw/HaxBoost/releases/latest
-
-          **Cómo instalarlo**
-          1. Bajá el archivo `HaxBoost-0.3.1-beta.zip`.
-          2. Descomprimilo entero: clic derecho > Extraer todo.
-          3. Abrí `HaxBoost.exe`.
-
-          Si Windows dice "protegió su PC", es porque el programa es nuevo y no tiene firma paga: **Más información > Ejecutar de todas formas**. Bajalo solo de ese enlace.
-
-          **Lo primero que te conviene hacer:** cuando te ofrezca "Probar mi PC", decile que sí. Son 2 minutos y te dice qué configuración le va mejor a la tuya.
-
-          Es una beta, así que algo puede fallar. Si te pasa, contalo acá con una captura, tu placa de video y la versión. Nunca le pases tu auth a nadie, tampoco a nosotros.
-
-          Nos vemos en la cancha. Feliz año 🎆
+          cat > anuncio.json <<'FIN'
+          {
+            "embeds": [
+              {
+                "title": "Salió HaxBoost 🟠",
+                "url": "https://github.com/Santbtw/HaxBoost/releases/latest",
+                "color": 16678937,
+                "description": "Un cliente de HaxBall para Windows, gratis, hecho por jugadores, para jugadores.\n\n⬇️ **Bajalo acá:** https://github.com/Santbtw/HaxBoost/releases/latest\n\n**Cómo instalarlo**\n1. Bajá el archivo `HaxBoost-0.4.0-beta.zip`.\n2. Descomprimilo entero: clic derecho > Extraer todo.\n3. Abrí `HaxBoost.exe`.\n\nSi Windows dice \"protegió su PC\", es porque el programa es nuevo y no tiene firma paga: **Más información > Ejecutar de todas formas**. Bajalo solo de ese enlace.\n\n**Lo primero que te conviene hacer:** cuando te ofrezca \"Probar mi PC\", decile que sí. Son 2 minutos y te dice qué configuración le va mejor a la tuya.\n\nEs una beta, así que algo puede fallar. Si te pasa, contalo acá con una captura, tu placa de video y la versión. Nunca le pases tu auth a nadie, tampoco a nosotros.\n\nNos vemos en la cancha. Feliz año 🎆"
+              }
+            ]
+          }
           FIN
           cat > faq.json <<'FIN'
           {
@@ -124,10 +116,10 @@ jobs:
           {
             "embeds": [
               {
-                "title": "HaxBoost v0.3.1 (beta)",
+                "title": "HaxBoost v0.4.0 (beta)",
                 "url": "https://github.com/Santbtw/HaxBoost/releases/latest",
                 "color": 16678937,
-                "description": "La primera versión de HaxBoost para todos.\n\n⬇️ **[Bajar HaxBoost](https://github.com/Santbtw/HaxBoost/releases/latest)** (Windows 10 u 11 de 64 bits)\n\n1. Bajá `HaxBoost-0.3.1-beta.zip`.\n2. Descomprimilo entero: clic derecho > Extraer todo.\n3. Abrí `HaxBoost.exe`.\n\n**Si ya lo usabas:** cerralo y descomprimí este en otra carpeta. Tus perfiles y opciones quedan."
+                "description": "La primera versión de HaxBoost para todos.\n\n⬇️ **[Bajar HaxBoost](https://github.com/Santbtw/HaxBoost/releases/latest)** (Windows 10 u 11 de 64 bits)\n\n1. Bajá `HaxBoost-0.4.0-beta.zip`.\n2. Descomprimilo entero: clic derecho > Extraer todo.\n3. Abrí `HaxBoost.exe`.\n\n**Si ya lo usabas:** cerralo y descomprimí este en otra carpeta. Tus perfiles y opciones quedan."
               }
             ]
           }
@@ -138,13 +130,14 @@ jobs:
           **Qué trae**
           - Poco delay: 240 FPS y pantalla completa exclusiva de fábrica.
           - "Probar mi PC": juega solo hasta 2 minutos y te dice qué configuración le conviene a tu PC.
+          - Dibujo directo: otro programa dibuja el partido y lo que apretás se ve antes. Viene apagado: "Probar mi PC" te dice si en la tuya conviene. Anda solo en pantalla completa.
           - Gráficos papa, para PCs flojas.
           - Cancha, pelota, sonidos y temas a tu gusto. La pelota y la cancha las ves solo vos.
           - La pantalla acomodada como quieras: marcador, chat, botones y contadores.
           - Perfiles, práctica sin internet con bots, repeticiones y plugins.
           - En español, inglés, portugués y turco.
 
-          **Cómo instalarlo:** bajá `HaxBoost-0.3.1-beta.zip`, descomprimilo entero (clic derecho > Extraer todo) y abrí `HaxBoost.exe`. Windows 10 u 11 de 64 bits.
+          **Cómo instalarlo:** bajá `HaxBoost-0.4.0-beta.zip`, descomprimilo entero (clic derecho > Extraer todo) y abrí `HaxBoost.exe`. Windows 10 u 11 de 64 bits.
 
           **Si ya lo usabas:** cerralo y descomprimí este en otra carpeta. Tus perfiles y opciones quedan. Si creaste temas propios, copiá la carpeta `themes` a la nueva.
 
@@ -152,7 +145,7 @@ jobs:
 
           HaxBoost no es oficial ni tiene relación con HaxBall.
 
-          SHA-256 del ZIP: `520c271ac187cdc3f182831ce1ce53449a05d59e9f6abc0d3a69b0b1a4c077cc`
+          SHA-256 del ZIP: `fb5a97469f83656a685cb3043809086e75dc54825be02831bfdcca514c1ca712`
           FIN
           cat > lanzar.mjs <<'FIN'
           // Publica HaxBoost el 1/1/2027 a las 00:00 (UTC-3). Orden:
@@ -161,14 +154,14 @@ jobs:
           import { readFileSync } from "node:fs";
 
           const REPO = "Santbtw/HaxBoost";
-          const TAG = "v0.3.1";
-          const TITULO = "HaxBoost v0.3.1 (beta)";
-          const SHA = "sha256:520c271ac187cdc3f182831ce1ce53449a05d59e9f6abc0d3a69b0b1a4c077cc";
+          const TAG = "v0.4.0";
+          const TITULO = "HaxBoost v0.4.0 (beta)";
+          const SHA = "sha256:fb5a97469f83656a685cb3043809086e75dc54825be02831bfdcca514c1ca712";
           const SERVIDOR = "1585455580217090128";
           // Si dos canales se llaman parecido, poner aca el ID del correcto.
           const CANALES = {
             anuncio: { id: "", nombre: /anuncio|announcement/ },
-            faq: { id: "", nombre: /faq|preguntas/ },
+            faq: { id: "1586896703796289607", nombre: /faq|preguntas/ },
             download: { id: "", nombre: /download|descarga/ },
           };
 
@@ -182,7 +175,7 @@ jobs:
           const VER = 1n << 10n, ESCRIBIR = 1n << 11n, HISTORIAL = 1n << 16n, ADMIN = 1n << 3n;
 
           const texto = (f) => readFileSync(new URL(f, import.meta.url), "utf8").replace(/\r\n/g, "\n").trim();
-          const ANUNCIO = { content: texto("anuncio.txt") };
+          const ANUNCIO = { embeds: JSON.parse(texto("anuncio.json")).embeds };
           const FAQ = { embeds: JSON.parse(texto("faq.json")).embeds };
           const VERSION = { embeds: JSON.parse(texto("version.json")).embeds };
           const NOTAS = texto("version.md");
@@ -226,7 +219,7 @@ jobs:
             const lista = await discord("GET", `/guilds/${SERVIDOR}/channels`);
             const canales = {};
             for (const [clave, { id, nombre }] of Object.entries(CANALES)) {
-              const hallados = lista.filter((c) => (id ? c.id === id : [0, 5].includes(c.type) && nombre.test(c.name.normalize("NFKD").toLowerCase())));
+              const hallados = lista.filter((c) => [0, 5].includes(c.type) && (id ? c.id === id : nombre.test(c.name.normalize("NFKD").toLowerCase())));
               if (hallados.length !== 1) {
                 throw new Error(`Para "${clave}" encontre ${hallados.length} canales de texto (${hallados.map((c) => c.name).join(", ")}). Canales: ${lista.map((c) => `${c.name} [tipo ${c.type}]`).join(", ")}`);
               }
@@ -246,7 +239,7 @@ jobs:
           async function mandar(yo, canal, cuerpo, clave) {
             // Solo cuentan los mensajes de las 00:00 en adelante: los del ensayo no.
             const previos = await discord("GET", `/channels/${canal.id}/messages?limit=100`);
-            const marca = (m) => m.content?.slice(0, 40) || m.embeds?.[0]?.title;
+            const marca = (m) => m.embeds?.[0]?.title;
             if (MODO === "lanzar" && previos.some((m) => m.author.id === yo.id && Date.parse(m.timestamp) >= HORA && marca(m) === marca(cuerpo))) {
               return log(`#${canal.name}: ya estaba publicado, no se repite.`);
             }
@@ -281,7 +274,7 @@ jobs:
             await github("PATCH", `/repos/${REPO}/releases/${version.id}`, { name: TITULO, body: NOTAS, prerelease: false, draft: false, make_latest: "true" });
             // Sin esto el enlace del anuncio bajaria la 0.1.1.
             for (let i = 0; (await github("GET", `/repos/${REPO}/releases/latest`)).tag_name !== TAG; i++) {
-              if (i >= 60) throw new Error("GitHub no muestra la 0.3.1 como la ultima. No anuncio nada.");
+              if (i >= 60) throw new Error("GitHub no muestra la 0.4.0 como la ultima. No anuncio nada.");
               await dormir(2000);
             }
             log(`${TAG} ya es la version oficial.`);
