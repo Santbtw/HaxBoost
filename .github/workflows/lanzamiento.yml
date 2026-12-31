@@ -26,114 +26,53 @@ jobs:
     timeout-minutes: 358
     steps:
       - run: |
-          cat > saludo.json <<'FIN'
-          {
-            "embeds": [
-              {
-                "title": "Feliz año nuevo 🎆",
-                "color": 16678937,
-                "description": "Gracias por estar acá desde el principio, antes de que saliera.\n\nQue el 2027 les traiga goles en el último segundo, pocos palos y buena gente para jugar.\n\nY arrancamos el año con lo que prometimos: **HaxBoost ya está**. Lo tienen acá abajo 👇"
-              }
-            ]
-          }
-          FIN
-          cat > anuncio.json <<'FIN'
-          {
-            "embeds": [
-              {
-                "title": "Salió HaxBoost 🟠",
-                "url": "https://github.com/Santbtw/HaxBoost/releases/latest",
-                "color": 16678937,
-                "description": "Un cliente de HaxBall para Windows, gratis, hecho por jugadores, para jugadores.\n\n⬇️ **Bajalo acá:** https://github.com/Santbtw/HaxBoost/releases/latest\n\n**Cómo instalarlo**\n1. Bajá el archivo `HaxBoost-0.4.0-beta.zip`.\n2. Descomprimilo entero: clic derecho > Extraer todo.\n3. Abrí `HaxBoost.exe`.\n\nSi Windows dice \"protegió su PC\", es porque el programa es nuevo y no tiene firma paga: **Más información > Ejecutar de todas formas**. Bajalo solo de ese enlace.\n\n**Lo primero que te conviene hacer:** cuando te ofrezca \"Probar mi PC\", decile que sí. Son 2 minutos y te dice qué configuración le va mejor a la tuya.\n\nEs una beta, así que algo puede fallar. Si te pasa, contalo acá con una captura, tu placa de video y la versión. Nunca le pases tu auth a nadie, tampoco a nosotros.\n\nNos vemos en la cancha."
-              }
-            ]
-          }
-          FIN
-          cat > faq.json <<'FIN'
-          {
-            "embeds": [
-              {
-                "title": "Preguntas frecuentes",
-                "color": 16678937,
-                "fields": [
-                  {
-                    "name": "¿Qué es HaxBoost?",
-                    "value": "Un cliente gratuito de HaxBall para Windows, hecho por jugadores. Está en beta: puede tener errores. No es oficial."
-                  },
-                  {
-                    "name": "¿Dónde lo bajo?",
-                    "value": "Solo de [la página oficial](https://github.com/Santbtw/HaxBoost/releases/latest). Descomprimí el ZIP entero y abrí HaxBoost.exe. Necesitás Windows 10 u 11 de 64 bits."
-                  },
-                  {
-                    "name": "Windows dice \"protegió su PC\". ¿Es un virus?",
-                    "value": "No. Sale porque el programa es nuevo y no tiene firma paga. Tocá **Más información > Ejecutar de todas formas**.\nSi lo bloquea tu antivirus, no lo apagues: mandanos una captura."
-                  },
-                  {
-                    "name": "¿Cómo lo actualizo?",
-                    "value": "Un cartel te avisa cuando hay versión nueva. Cerrá HaxBoost, bajá el ZIP y descomprimilo en otra carpeta. Tus perfiles y opciones quedan. Si creaste temas, copiá la carpeta \"themes\" a la nueva."
-                  },
-                  {
-                    "name": "¿Qué es la auth?",
-                    "value": "Es lo que te identifica en las salas. Cuidala como una contraseña: no se la pases a nadie, tampoco a nosotros."
-                  },
-                  {
-                    "name": "¿Puedo usar plugins?",
-                    "value": "Sí, en **Configuración > Plugins**. Un plugin puede hacer cualquier cosa en tu PC y leer tu auth: agregá solo los de gente en la que confiás."
-                  }
-                ]
-              },
-              {
-                "title": "FPS y rendimiento",
-                "color": 16678937,
-                "fields": [
-                  {
-                    "name": "¿Qué configuración me conviene?",
-                    "value": "Usá **Configuración > Video > Probar mi PC**. Tarda hasta 2 minutos y te propone una. No cambia nada si no aceptás."
-                  },
-                  {
-                    "name": "¿Cuántos FPS pongo?",
-                    "value": "240 anda bien en casi todas las PCs. Si la tuya aguanta más, subilo, siempre que el contador llegue a ese número y se quede ahí."
-                  },
-                  {
-                    "name": "¿Por qué tengo menos FPS sin límite (0) que con límite?",
-                    "value": "Es normal. Sin límite, el juego espera a que la placa termine cada imagen antes de mandarle otra. Si no esperara, verías tus jugadas tarde. Con límite puede dejar una imagen más preparada y llegar a más FPS."
-                  },
-                  {
-                    "name": "Me va a los tirones. ¿Qué hago?",
-                    "value": "1. Bajá el límite de FPS.\n2. Bajá la escala de resolución o prendé **Gráficos papa**.\n3. Cerrá otros programas."
-                  },
-                  {
-                    "name": "¿Pantalla completa o ventana?",
-                    "value": "Pantalla completa exclusiva: es la que tiene menos delay."
-                  },
-                  {
-                    "name": "¿Qué hago con \"Extrapolación rápida\" y \"Usar WebGPU\"?",
-                    "value": "Dejalas como vienen: la primera prendida y la segunda apagada."
-                  },
-                  {
-                    "name": "¿Cómo saco el nombre de la sala de mi perfil de Discord?",
-                    "value": "En **Configuración > General**."
-                  },
-                  {
-                    "name": "Encontré un error. ¿Dónde lo cuento?",
-                    "value": "En el foro de reportar bugs. Leé primero la publicación fijada."
-                  }
-                ]
-              }
-            ]
-          }
-          FIN
-          cat > version.json <<'FIN'
-          {
-            "embeds": [
-              {
-                "title": "HaxBoost v0.4.0 (beta)",
-                "url": "https://github.com/Santbtw/HaxBoost/releases/latest",
-                "color": 16678937,
-                "description": "La primera versión de HaxBoost para todos.\n\n⬇️ **[Bajar HaxBoost](https://github.com/Santbtw/HaxBoost/releases/latest)** (Windows 10 u 11 de 64 bits)\n\n1. Bajá `HaxBoost-0.4.0-beta.zip`.\n2. Descomprimilo entero: clic derecho > Extraer todo.\n3. Abrí `HaxBoost.exe`.\n\n**Si ya lo usabas:** cerralo y descomprimí este en otra carpeta. Tus perfiles y opciones quedan."
-              }
-            ]
-          }
+          cat > banner.b64 <<'FIN'
+          iVBORw0KGgoAAAANSUhEUgAABkAAAAFACAMAAADTdUAbAAAACXBIWXMAAAABAAAAAQBPJcTWAAAAAXNSR0IB2cksfwAAACBjSFJNAAB6JgAAgIQAAPoAAACA
+          6AAAdTAAAOpgAAA6mAAAF3CculE8AAAABGdBTUEAALGPC/xhBQAAAwBQTFRFAAAAHSAhrzoD69uy/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ
+          /oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ
+          /oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ
+          /oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ
+          /oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ
+          /oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ
+          /oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ
+          /oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ
+          /oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ/oAZ
+          /oAZg93EVwAADHBJREFUeJzt3Utu4zgUQFE71ftfcVfSw85AqFKu/uS5o8BATFEOcEBA8Xu/X5Ik/bx/3LSf3zRJ0gsgAAEIQAACkBZAAAIQgAAEICmAAAQg
+          AAEIQFIAAQhAAAIQgKQAAhCAAAQgAEkBBCAAAQhAAJICCEAAAhCAACQFEIAABCAAAUgKIAABCEAAApAUQAACEIAABCApgAAEIAABCEBSAAEIQAACEICkAAIQ
+          gAAEIABJAQQgAAEIQACSAghAAAIQgAAkBRCAAAQgAAFICiAAAQhAAAKQFEAAAhCAAAQgKYAABCAAAQhAUgABCEAAAhCApAACEIAABCAASQEEIAABCEAAkgII
+          QAACEIAAJAUQgAAEIAABSAogAAEIQAACkBRAAAIQgAAEICmAAAQgAAEIQFIAAQhAAAIQgIwJyMeG3/286KKfeM2SNBwgkqR7BhCAAAQgAAFICiAAAQhAAAKQ
+          FEAAAhCAAAQgKYAABCAAAQhAUgABCEAAAhCApAACEIAABCAASQEEIAABCEAAkgIIQAACEIAAJAUQgAAEIABRCiAAAQhAAAKQFEAAAhCAAAQgKYAABCAAAQhA
+          UgABCEAAAhCApAACEIAABCAASQEEIAABCEAAkgIIQAACEIAAJAUQgAAEIAABSAogAAEIQAACkNTQgHwtvPp+3bsnXrOkORsaEEnScQEEIAABCEAAkgIIQAAC
+          EIAAJAUQgAAEIAABSAogAAEIQAACkBRAAAIQgAAEICmAAAQgAAEIQFIAAQhAAAIQgKQAAhCAAAQgAEkBBCAAAQhAAJICCEAkCSAAAQhAAAKQ83ICcQJxAnEC
+          cQJxAkkBBCAAAQhAAJICCEAAAhCAACQFEIAABCAAAUgKIAABCEAAApAUQAACEIAABCApgAAEIAABCEBSAAEIQAACEICkAAIQgAAEIABJAQQgAAEIQACSAghA
+          AAIQgAAkBRCAAAQgAAFICiAAAQhAAAKQFEAAAhCAAAQgKYAABCAAAQhAUgABCEAAAhCApAACEIAABCAASQEEIAABCEAAkgIIQAACEIAoBRCAAAQgAAFICiAA
+          AQhAAAKQFECmAeRj4eXPi95v6XfX9nnz/W7Z2+uEa7bu8rprr2XvNfb+zM8NINMAIkn7BhCAAAQgAAFICiAAAQhAAAKQFEAAAhCAAAQgKYAABCAAAQhAUtMB
+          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
+          EIAABCApgAAEIAABCEBSAAEIQAACEICkAAIQgAAEIABJAQQgAAEIQAAyJiCfC699XX5V412zJA0HiCTpngEEIAABCEAAkgIIQAACEIAAJAUQgAAEIAABSAog
+          AAEIQAACkBRAAAIQgAAEICmAAAQgAAEIQFIAAQhAAAIQgKQAAhCAAAQgAEkBBCAAAQhAAJICCEAAAhCAACQFEIAABCAAAUgKIAABCEAAApAUQAACEIAABCAp
+          gAAEIAABCEBSAAEIQCSlAAIQgAAEIABJAQQgAAEIQACSAghAAAIQgABkHkDer+f1xGuWpOEAkSRdH0AAAhCAAAQgKYAABCAAAQhAUgABCEAAAhCApAACEIAA
+          BCAASQEEIAABCEAAkgIIQAACEIAAJAUQgAAEIAABSAogAAEIQAACkBRAAAIQgAAEICmAAAQgAAEIQFIAAQhAAAIQgKQAAhCAAAQgAEkBBCAAAQhAAJICCEAA
+          AhCAACQFEIAABCAAAUgKIAABCEAAApAUQAACEIAABCApgAAEIAABCEBSAAEIQAACEICkAAIQgAAEIABJAQQgAAEIQACSAghAAAIQgAAkBRCAAAQgAAFICiAA
+          AQhAAAKQFEAAAhCAAAQgKYAABCAAAQhAUgABCEAAAhCApAACEIAABCAASf0HGvGI8SEdw0YAAAAASUVORK5CYII=
           FIN
           cat > version.md <<'FIN'
           La primera versión de HaxBoost para todos. Es una beta: puede tener errores.
@@ -158,12 +97,78 @@ jobs:
 
           SHA-256 del ZIP: `fb5a97469f83656a685cb3043809086e75dc54825be02831bfdcca514c1ca712`
           FIN
+          cat > mensajes.mjs <<'FIN'
+          // Los tres mensajes, con los componentes nuevos de Discord (flag 1 << 15).
+          const BAJAR = "https://github.com/Santbtw/HaxBoost/releases/latest";
+          const texto = (content) => ({ type: 10, content });
+          const raya = { type: 14, divider: true, spacing: 1 };
+          const banner = { type: 12, items: [{ media: { url: "attachment://banner.png" }, description: "HaxBoost" }] };
+          const boton = (label, url) => ({ type: 2, style: 5, label, url });
+          const pie = (t, label, url) => ({ type: 9, components: [texto(t)], accessory: boton(label, url) });
+          const mensaje = (avisar, ...partes) => ({
+            avisar,
+            cuerpo: { flags: 1 << 15, components: [{ type: 17, accent_color: 0xfe8019, components: [banner, ...partes, ...(avisar ? [texto("@everyone")] : [])] }] },
+          });
+
+          export const saludo = (servidor, download) => mensaje(true,
+            texto(`# FELIZ AÑO NUEVO 🎆
+          Gracias por estar acá desde el principio, antes de que saliera.
+          Que el 2027 les traiga goles en el último segundo, pocos palos y buena gente para jugar.`),
+            texto(`### HAXBOOST YA SALIÓ
+          Arrancamos el año con lo que prometimos: ya lo pueden bajar en <#${download}>.
+          **Nos vemos en la cancha.**`),
+            raya,
+            pie("### DESCARGA\n> Tocá el botón para ir al canal.", "Ir a descargas", `https://discord.com/channels/${servidor}/${download}`));
+
+          export const salio = () => mensaje(true,
+            texto(`# SALIÓ HAXBOOST 🟠
+          Un cliente de HaxBall para Windows, gratis, hecho por jugadores, para jugadores.`),
+            texto(`### CÓMO INSTALARLO
+          1. Bajá el archivo \`HaxBoost-0.4.0-beta.zip\`.
+          2. Descomprimilo entero: clic derecho > Extraer todo.
+          3. Abrí \`HaxBoost.exe\`.
+          **Si ya lo usabas:** cerralo y descomprimí este en otra carpeta. Tus perfiles y opciones quedan.`),
+            texto(`### SI WINDOWS TE AVISA
+          Si dice "protegió su PC", es porque el programa es nuevo y no tiene firma paga: **Más información > Ejecutar de todas formas**. Bajalo solo con el botón de abajo.`),
+            texto(`### LO PRIMERO: PROBAR MI PC
+          Cuando te lo ofrezca, decile que sí. Son 2 minutos como mucho y te dice qué configuración le va mejor a la tuya.`),
+            texto(`### SI ALGO FALLA
+          Es una beta, así que puede pasar. Contalo en el foro de reportar bugs con una captura, tu placa de video y la versión. Nunca le pases tu auth a nadie, tampoco a nosotros.`),
+            raya,
+            pie("### HAXBOOST 0.4.0 BETA\n> Windows 10 u 11 de 64 bits.", "Descargar", BAJAR));
+
+          const pregunta = (p, r) => `**${p}**\n${r}`;
+          export const faq = () => mensaje(false,
+            texto("# PREGUNTAS FRECUENTES"),
+            texto(["### LO BÁSICO",
+              pregunta("¿Qué es HaxBoost?", "Un cliente gratuito de HaxBall para Windows, hecho por jugadores. Está en beta: puede tener errores. No es oficial."),
+              pregunta("¿Dónde lo bajo?", `Solo de [la página oficial](${BAJAR}). Descomprimí el ZIP entero y abrí \`HaxBoost.exe\`. Necesitás Windows 10 u 11 de 64 bits.`),
+              pregunta("Windows dice \"protegió su PC\". ¿Es un virus?", "No. Sale porque el programa es nuevo y no tiene firma paga. Tocá **Más información > Ejecutar de todas formas**. Si lo bloquea tu antivirus, no lo apagues: mandanos una captura."),
+              pregunta("¿Cómo lo actualizo?", "Un cartel te avisa cuando hay versión nueva. Cerrá HaxBoost, bajá el ZIP y descomprimilo en otra carpeta. Tus perfiles y opciones quedan. Si creaste temas, copiá la carpeta `themes` a la nueva."),
+              pregunta("¿Qué es la auth?", "Es lo que te identifica en las salas. Cuidala como una contraseña: no se la pases a nadie, tampoco a nosotros."),
+              pregunta("¿Puedo usar plugins?", "Sí, en **Configuración > Plugins**. Un plugin puede hacer cualquier cosa en tu PC y leer tu auth: agregá solo los de gente en la que confiás."),
+              pregunta("¿Cómo saco el nombre de la sala de mi perfil de Discord?", "En **Configuración > General**."),
+            ].join("\n\n").replace("\n\n", "\n")),
+            raya,
+            texto(["### FPS Y RENDIMIENTO",
+              pregunta("¿Qué configuración me conviene?", "Usá **Configuración > Video > Probar mi PC**. Tarda hasta 2 minutos y te propone una. No cambia nada si no aceptás."),
+              pregunta("¿Qué es \"Dibujo directo\"?", "Otra forma de dibujar el partido: en algunas PCs, lo que apretás se ve antes. Está en prueba, viene apagado y anda solo en pantalla completa. \"Probar mi PC\" te dice si te conviene."),
+              pregunta("¿Cuántos FPS pongo?", "240 anda bien en casi todas las PCs. Si la tuya aguanta más, subilo, siempre que el contador llegue a ese número y se quede ahí."),
+              pregunta("¿Por qué tengo menos FPS sin límite (0) que con límite?", "Es normal. Sin límite, el juego espera a que la placa termine cada imagen antes de mandarle otra. Si no esperara, verías tus jugadas tarde."),
+              pregunta("Me va a los tirones. ¿Qué hago?", "1. Bajá el límite de FPS.\n2. Bajá la escala de resolución o prendé **Gráficos papa**.\n3. Cerrá otros programas."),
+              pregunta("¿Pantalla completa o ventana?", "Pantalla completa exclusiva: es la que tiene menos delay."),
+              pregunta("¿Qué hago con \"Extrapolación rápida\" y \"Usar WebGPU\"?", "Dejalas como vienen: la primera prendida y la segunda apagada."),
+            ].join("\n\n").replace("\n\n", "\n")),
+            raya,
+            pie("### ¿ENCONTRASTE UN ERROR?\n> Contalo en el foro de reportar bugs. Leé primero la publicación fijada.", "Descargar", BAJAR));
+          FIN
           cat > lanzar.mjs <<'FIN'
           // Publica HaxBoost el 1/1/2027 a las 00:00 (UTC-3). Orden:
-          // version oficial en GitHub > saludo de fin de anio (@everyone) y anuncio > canal de FAQ visible y FAQ >
-          // canal de download visible y aviso de la version ahi (@everyone).
+          // version oficial en GitHub > se abre download > saludo en anuncios (@everyone) > FAQ y se abre su canal >
+          // "Salio HaxBoost" en download (@everyone).
           // Se puede correr de nuevo: lo que ya esta hecho no se repite.
           import { readFileSync } from "node:fs";
+          import { faq, salio, saludo } from "./mensajes.mjs";
 
           const REPO = "Santbtw/HaxBoost";
           const TAG = "v0.4.0";
@@ -187,22 +192,21 @@ jobs:
           const VER = 1n << 10n, ESCRIBIR = 1n << 11n, HISTORIAL = 1n << 16n, ADMIN = 1n << 3n;
 
           const texto = (f) => readFileSync(new URL(f, import.meta.url), "utf8").replace(/\r\n/g, "\n").trim();
-          const SALUDO = { content: "@everyone", embeds: JSON.parse(texto("saludo.json")).embeds };
-          const ANUNCIO = { embeds: JSON.parse(texto("anuncio.json")).embeds };
-          const FAQ = { embeds: JSON.parse(texto("faq.json")).embeds };
-          const VERSION = { content: "@everyone", embeds: JSON.parse(texto("version.json")).embeds };
+          const BANNER = Buffer.from(texto("banner.b64"), "base64");
           const NOTAS = texto("version.md");
 
           const dormir = (ms) => new Promise((r) => setTimeout(r, ms));
           const log = (t) => console.log(`[${new Date(Date.now() - 3 * 3600e3).toISOString().slice(11, 19)}] ${t}`);
 
           async function pedir(base, metodo, ruta, cuerpo) {
-            const headers = { "Content-Type": "application/json", "User-Agent": "DiscordBot (https://discord.com, 1.0)" };
+            const formulario = cuerpo instanceof FormData;
+            const headers = { "User-Agent": "DiscordBot (https://discord.com, 1.0)" };
+            if (!formulario) headers["Content-Type"] = "application/json";
             headers.Authorization = base === DISCORD ? `Bot ${process.env.DISCORD_TOKEN}` : `Bearer ${process.env.GITHUB_TOKEN}`;
             for (let intento = 1; ; intento++) {
               let r, falla;
               try {
-                r = await fetch(base + ruta, { method: metodo, headers, body: cuerpo && JSON.stringify(cuerpo), signal: AbortSignal.timeout(20000) });
+                r = await fetch(base + ruta, { method: metodo, headers, body: formulario ? cuerpo : cuerpo && JSON.stringify(cuerpo), signal: AbortSignal.timeout(20000) });
               } catch (e) { falla = e.message; }
               if (r?.ok) return r.status === 204 ? null : r.json();
               const detalle = falla || `${r.status} ${(await r.text()).slice(0, 300)}`;
@@ -251,16 +255,29 @@ jobs:
             return { yo, canales, version };
           }
 
-          async function mandar(yo, canal, cuerpo, clave) {
+          // La primera linea de texto de un mensaje: sirve para reconocerlo.
+          function titulo(componentes = []) {
+            for (const c of componentes) {
+              const t = c.type === 10 ? c.content.split("\n")[0] : titulo(c.components);
+              if (t) return t;
+            }
+            return "";
+          }
+
+          async function mandar(yo, canal, { cuerpo, avisar }, clave) {
             // Solo cuentan los mensajes de las 00:00 en adelante: los del ensayo no.
             const previos = await discord("GET", `/channels/${canal.id}/messages?limit=100`);
-            const marca = (m) => m.embeds?.[0]?.title;
-            if (MODO === "lanzar" && previos.some((m) => m.author.id === yo.id && Date.parse(m.timestamp) >= HORA && marca(m) === marca(cuerpo))) {
+            if (MODO === "lanzar" && previos.some((m) => m.author.id === yo.id && Date.parse(m.timestamp) >= HORA && titulo(m.components) === titulo(cuerpo.components))) {
               return log(`#${canal.name}: ya estaba publicado, no se repite.`);
             }
-            await discord("POST", `/channels/${canal.id}/messages`, {
-              ...cuerpo, allowed_mentions: { parse: MODO === "lanzar" && cuerpo.content ? ["everyone"] : [] }, nonce: `${MODO}-${clave}-${process.env.GITHUB_RUN_ID || 0}`.slice(0, 25), enforce_nonce: true,
-            });
+            const datos = new FormData();
+            datos.append("payload_json", JSON.stringify({
+              ...cuerpo, attachments: [{ id: 0, filename: "banner.png" }],
+              allowed_mentions: { parse: MODO === "lanzar" && avisar ? ["everyone"] : [] },
+              nonce: `${MODO}-${clave}-${process.env.GITHUB_RUN_ID || 0}`.slice(0, 25), enforce_nonce: true,
+            }));
+            datos.append("files[0]", new Blob([BANNER], { type: "image/png" }), "banner.png");
+            await discord("POST", `/channels/${canal.id}/messages`, datos);
             log(`#${canal.name}: publicado (${clave}).`);
           }
 
@@ -288,11 +305,10 @@ jobs:
             for (const c of [d, canales.faq]) {
               if (!(permisosDeTodos(c).deny & VER)) throw new Error(`#${c.name} no esta oculto para @everyone: no muestro el ensayo ahi. Ocultalo y proba de nuevo.`);
             }
-            await mandar(yo, d, SALUDO, "saludo");
-            await mandar(yo, d, ANUNCIO, "anuncio");
-            await mandar(yo, canales.faq, FAQ, "faq");
-            await mandar(yo, d, VERSION, "version");
-            log(`ENSAYO OK. Mira #${d.name} (saludo, anuncio y version) y #${canales.faq.name}. Se borran solos a las 00:00.`);
+            await mandar(yo, d, saludo(SERVIDOR, d.id), "saludo");
+            await mandar(yo, d, salio(), "salio");
+            await mandar(yo, canales.faq, faq(), "faq");
+            log(`ENSAYO OK. Mira #${d.name} (el saludo, que a las 00:00 va a anuncios, y "Salio HaxBoost") y #${canales.faq.name}. Se borran solos a las 00:00.`);
           }
 
           async function lanzar() {
@@ -312,15 +328,14 @@ jobs:
             }
             log(`${TAG} ya es la version oficial.`);
 
-            await mandar(yo, canales.anuncio, SALUDO, "saludo");
-            await mandar(yo, canales.anuncio, ANUNCIO, "anuncio");
-            await limpiar(yo, canales.faq);
-            await mandar(yo, canales.faq, FAQ, "faq");
-            await abrir(canales.faq);
             const d = canales.download;
             await limpiar(yo, d);
-            await abrir(d); // antes del aviso: el @everyone solo le llega a quien ya ve el canal
-            await mandar(yo, d, VERSION, "version");
+            await abrir(d); // primero: el saludo manda a la gente a este canal
+            await mandar(yo, canales.anuncio, saludo(SERVIDOR, d.id), "saludo");
+            await limpiar(yo, canales.faq);
+            await mandar(yo, canales.faq, faq(), "faq");
+            await abrir(canales.faq);
+            await mandar(yo, d, salio(), "salio");
             log("LANZADO.");
           }
 
