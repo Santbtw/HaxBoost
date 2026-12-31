@@ -1,0 +1,313 @@
+name: Lanzamiento
+
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "ensayo = revisa todo y muestra los mensajes en el canal oculto. lanzar = espera a las 00:00 y publica."
+        type: choice
+        options: [ensayo, lanzar]
+        default: ensayo
+  schedule:
+    # Respaldo: 22:37 y 23:37 de Uruguay/Argentina. Si ya esta todo publicado, no repite nada.
+    - cron: "37 1 1 1 *"
+    - cron: "37 2 1 1 *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lanzamiento-${{ inputs.modo || 'lanzar' }}
+  cancel-in-progress: false
+
+jobs:
+  lanzamiento:
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    steps:
+      - run: |
+          cat > anuncio.txt <<'FIN'
+          **Salió HaxBoost** 🟠
+
+          Un cliente de HaxBall para Windows, gratis, hecho por jugadores, para jugadores.
+
+          ⬇️ **Bajalo acá:** https://github.com/Santbtw/HaxBoost/releases/latest
+
+          **Cómo instalarlo**
+          1. Bajá el archivo `HaxBoost-0.3.1-beta.zip`.
+          2. Descomprimilo entero: clic derecho > Extraer todo.
+          3. Abrí `HaxBoost.exe`.
+
+          Si Windows dice "protegió su PC", es porque el programa es nuevo y no tiene firma paga: **Más información > Ejecutar de todas formas**. Bajalo solo de ese enlace.
+
+          **Lo primero que te conviene hacer:** cuando te ofrezca "Probar mi PC", decile que sí. Son 2 minutos y te dice qué configuración le va mejor a la tuya.
+
+          Es una beta, así que algo puede fallar. Si te pasa, contalo acá con una captura, tu placa de video y la versión. Nunca le pases tu auth a nadie, tampoco a nosotros.
+
+          Nos vemos en la cancha. Feliz año 🎆
+          FIN
+          cat > faq.json <<'FIN'
+          {
+            "embeds": [
+              {
+                "title": "Preguntas frecuentes",
+                "color": 16678937,
+                "fields": [
+                  {
+                    "name": "¿Qué es HaxBoost?",
+                    "value": "Un cliente gratuito de HaxBall para Windows, hecho por jugadores. Está en beta: puede tener errores. No es oficial."
+                  },
+                  {
+                    "name": "¿Dónde lo bajo?",
+                    "value": "Solo de [la página oficial](https://github.com/Santbtw/HaxBoost/releases/latest). Descomprimí el ZIP entero y abrí HaxBoost.exe. Necesitás Windows 10 u 11 de 64 bits."
+                  },
+                  {
+                    "name": "Windows dice \"protegió su PC\". ¿Es un virus?",
+                    "value": "No. Sale porque el programa es nuevo y no tiene firma paga. Tocá **Más información > Ejecutar de todas formas**.\nSi lo bloquea tu antivirus, no lo apagues: mandanos una captura."
+                  },
+                  {
+                    "name": "¿Cómo lo actualizo?",
+                    "value": "Un cartel te avisa cuando hay versión nueva. Cerrá HaxBoost, bajá el ZIP y descomprimilo en otra carpeta. Tus perfiles y opciones quedan. Si creaste temas, copiá la carpeta \"themes\" a la nueva."
+                  },
+                  {
+                    "name": "¿Qué es la auth?",
+                    "value": "Es lo que te identifica en las salas. Cuidala como una contraseña: no se la pases a nadie, tampoco a nosotros."
+                  },
+                  {
+                    "name": "¿Puedo usar plugins?",
+                    "value": "Sí, en **Configuración > Plugins**. Un plugin puede hacer cualquier cosa en tu PC y leer tu auth: agregá solo los de gente en la que confiás."
+                  }
+                ]
+              },
+              {
+                "title": "FPS y rendimiento",
+                "color": 16678937,
+                "fields": [
+                  {
+                    "name": "¿Qué configuración me conviene?",
+                    "value": "Usá **Configuración > Video > Probar mi PC**. Tarda hasta 2 minutos y te propone una. No cambia nada si no aceptás."
+                  },
+                  {
+                    "name": "¿Cuántos FPS pongo?",
+                    "value": "240 anda bien en casi todas las PCs. Si la tuya aguanta más, subilo, siempre que el contador llegue a ese número y se quede ahí."
+                  },
+                  {
+                    "name": "¿Por qué tengo menos FPS sin límite (0) que con límite?",
+                    "value": "Es normal. Sin límite, el juego espera a que la placa termine cada imagen antes de mandarle otra. Si no esperara, verías tus jugadas tarde. Con límite puede dejar una imagen más preparada y llegar a más FPS."
+                  },
+                  {
+                    "name": "Me va a los tirones. ¿Qué hago?",
+                    "value": "1. Bajá el límite de FPS.\n2. Bajá la escala de resolución o prendé **Gráficos papa**.\n3. Cerrá otros programas."
+                  },
+                  {
+                    "name": "¿Pantalla completa o ventana?",
+                    "value": "Pantalla completa exclusiva: es la que tiene menos delay."
+                  },
+                  {
+                    "name": "¿Qué hago con \"Extrapolación rápida\" y \"Usar WebGPU\"?",
+                    "value": "Dejalas como vienen: la primera prendida y la segunda apagada."
+                  },
+                  {
+                    "name": "¿Cómo saco el nombre de la sala de mi perfil de Discord?",
+                    "value": "En **Configuración > General**."
+                  },
+                  {
+                    "name": "Encontré un error. ¿Dónde lo cuento?",
+                    "value": "En el foro de reportar bugs. Leé primero la publicación fijada."
+                  }
+                ]
+              }
+            ]
+          }
+          FIN
+          cat > version.json <<'FIN'
+          {
+            "embeds": [
+              {
+                "title": "HaxBoost v0.3.1 (beta)",
+                "url": "https://github.com/Santbtw/HaxBoost/releases/latest",
+                "color": 16678937,
+                "description": "La primera versión de HaxBoost para todos.\n\n⬇️ **[Bajar HaxBoost](https://github.com/Santbtw/HaxBoost/releases/latest)** (Windows 10 u 11 de 64 bits)\n\n1. Bajá `HaxBoost-0.3.1-beta.zip`.\n2. Descomprimilo entero: clic derecho > Extraer todo.\n3. Abrí `HaxBoost.exe`.\n\n**Si ya lo usabas:** cerralo y descomprimí este en otra carpeta. Tus perfiles y opciones quedan."
+              }
+            ]
+          }
+          FIN
+          cat > version.md <<'FIN'
+          La primera versión de HaxBoost para todos. Es una beta: puede tener errores.
+
+          **Qué trae**
+          - Poco delay: 240 FPS y pantalla completa exclusiva de fábrica.
+          - "Probar mi PC": juega solo hasta 2 minutos y te dice qué configuración le conviene a tu PC.
+          - Gráficos papa, para PCs flojas.
+          - Cancha, pelota, sonidos y temas a tu gusto. La pelota y la cancha las ves solo vos.
+          - La pantalla acomodada como quieras: marcador, chat, botones y contadores.
+          - Perfiles, práctica sin internet con bots, repeticiones y plugins.
+          - En español, inglés, portugués y turco.
+
+          **Cómo instalarlo:** bajá `HaxBoost-0.3.1-beta.zip`, descomprimilo entero (clic derecho > Extraer todo) y abrí `HaxBoost.exe`. Windows 10 u 11 de 64 bits.
+
+          **Si ya lo usabas:** cerralo y descomprimí este en otra carpeta. Tus perfiles y opciones quedan. Si creaste temas propios, copiá la carpeta `themes` a la nueva.
+
+          **¿Windows dice "protegió su PC"?** Sale porque el programa es nuevo y no tiene firma paga: Más información > Ejecutar de todas formas. Si lo bloquea tu antivirus, no lo apagues: mandanos una captura en [Discord](https://discord.gg/qHwnExEtHh).
+
+          HaxBoost no es oficial ni tiene relación con HaxBall.
+
+          SHA-256 del ZIP: `520c271ac187cdc3f182831ce1ce53449a05d59e9f6abc0d3a69b0b1a4c077cc`
+          FIN
+          cat > lanzar.mjs <<'FIN'
+          // Publica HaxBoost el 1/1/2027 a las 00:00 (UTC-3). Orden:
+          // version oficial en GitHub > anuncio > FAQ > canal de download visible > aviso de la version ahi.
+          // Se puede correr de nuevo: lo que ya esta hecho no se repite.
+          import { readFileSync } from "node:fs";
+
+          const REPO = "Santbtw/HaxBoost";
+          const TAG = "v0.3.1";
+          const TITULO = "HaxBoost v0.3.1 (beta)";
+          const SHA = "sha256:520c271ac187cdc3f182831ce1ce53449a05d59e9f6abc0d3a69b0b1a4c077cc";
+          const SERVIDOR = "1585455580217090128";
+          // Si dos canales se llaman parecido, poner aca el ID del correcto.
+          const CANALES = {
+            anuncio: { id: "", nombre: /anuncio|announcement/ },
+            faq: { id: "", nombre: /faq|preguntas/ },
+            download: { id: "", nombre: /download|descarga/ },
+          };
+
+          const HORA = Date.parse(process.env.PRUEBA_HORA || "2027-01-01T00:00:00-03:00");
+          const VENCE = HORA + 12 * 3600e3;
+          const ESPERA_MAXIMA = 5.7 * 3600e3;
+          const DISCORD = process.env.PRUEBA_DISCORD || "https://discord.com/api/v10";
+          const GITHUB = process.env.PRUEBA_GITHUB || "https://api.github.com";
+          const MODO = process.env.MODO;
+
+          const VER = 1n << 10n, ESCRIBIR = 1n << 11n, HISTORIAL = 1n << 16n, ADMIN = 1n << 3n;
+
+          const texto = (f) => readFileSync(new URL(f, import.meta.url), "utf8").replace(/\r\n/g, "\n").trim();
+          const ANUNCIO = { content: texto("anuncio.txt") };
+          const FAQ = { embeds: JSON.parse(texto("faq.json")).embeds };
+          const VERSION = { embeds: JSON.parse(texto("version.json")).embeds };
+          const NOTAS = texto("version.md");
+
+          const dormir = (ms) => new Promise((r) => setTimeout(r, ms));
+          const log = (t) => console.log(`[${new Date(Date.now() - 3 * 3600e3).toISOString().slice(11, 19)}] ${t}`);
+
+          async function pedir(base, metodo, ruta, cuerpo) {
+            const headers = { "Content-Type": "application/json", "User-Agent": "DiscordBot (https://discord.com, 1.0)" };
+            headers.Authorization = base === DISCORD ? `Bot ${process.env.DISCORD_TOKEN}` : `Bearer ${process.env.GITHUB_TOKEN}`;
+            for (let intento = 1; ; intento++) {
+              let r, falla;
+              try {
+                r = await fetch(base + ruta, { method: metodo, headers, body: cuerpo && JSON.stringify(cuerpo), signal: AbortSignal.timeout(20000) });
+              } catch (e) { falla = e.message; }
+              if (r?.ok) return r.status === 204 ? null : r.json();
+              const detalle = falla || `${r.status} ${(await r.text()).slice(0, 300)}`;
+              if ((r && r.status !== 429 && r.status < 500) || intento >= 8) throw new Error(`${metodo} ${ruta}: ${detalle}`);
+              const segundos = Number(r?.headers.get("retry-after")) || Math.min(2 ** intento, 30);
+              log(`Reintento en ${segundos} s (${detalle})`);
+              await dormir(segundos * 1000);
+            }
+          }
+          const discord = (...a) => pedir(DISCORD, ...a);
+          const github = (...a) => pedir(GITHUB, ...a);
+
+          const permisosDeTodos = (canal) => {
+            const p = canal.permission_overwrites.find((o) => o.id === SERVIDOR);
+            return { allow: BigInt(p?.allow ?? 0), deny: BigInt(p?.deny ?? 0) };
+          };
+
+          async function revisar() {
+            if (!process.env.DISCORD_TOKEN) throw new Error("Falta el secreto DISCORD_TOKEN en GitHub.");
+            const yo = await discord("GET", "/users/@me");
+            const roles = await discord("GET", `/guilds/${SERVIDOR}/roles`);
+            const miembro = await discord("GET", `/guilds/${SERVIDOR}/members/${yo.id}`);
+            const todos = BigInt(roles.find((r) => r.id === SERVIDOR).permissions);
+            const mios = roles.filter((r) => miembro.roles.includes(r.id)).reduce((s, r) => s | BigInt(r.permissions), todos);
+            if (!(mios & ADMIN)) throw new Error("El bot no tiene el permiso Administrador en el servidor.");
+
+            const lista = await discord("GET", `/guilds/${SERVIDOR}/channels`);
+            const canales = {};
+            for (const [clave, { id, nombre }] of Object.entries(CANALES)) {
+              const hallados = lista.filter((c) => (id ? c.id === id : [0, 5].includes(c.type) && nombre.test(c.name.normalize("NFKD").toLowerCase())));
+              if (hallados.length !== 1) {
+                throw new Error(`Para "${clave}" encontre ${hallados.length} canales de texto (${hallados.map((c) => c.name).join(", ")}). Canales: ${lista.map((c) => `${c.name} [tipo ${c.type}]`).join(", ")}`);
+              }
+              const c = (canales[clave] = hallados[0]);
+              const p = permisosDeTodos(c);
+              const ve = !(p.deny & VER) && !!((todos | p.allow) & VER);
+              const escribe = !(p.deny & ESCRIBIR) && !!((todos | p.allow) & ESCRIBIR);
+              log(`#${c.name} (${clave}): la gente ${ve ? "lo ve" : "NO lo ve"} y ${escribe ? "PUEDE escribir" : "no puede escribir"}.`);
+            }
+
+            const version = await github("GET", `/repos/${REPO}/releases/tags/${TAG}`);
+            if (version.assets?.[0]?.digest !== SHA) throw new Error(`El ZIP de ${TAG} no es el esperado.`);
+            log(`${TAG}: el ZIP es el correcto. ${version.prerelease ? "Todavia es version de prueba." : "Ya es oficial."}`);
+            return { yo, canales, version };
+          }
+
+          async function mandar(yo, canal, cuerpo, clave) {
+            // Solo cuentan los mensajes de las 00:00 en adelante: los del ensayo no.
+            const previos = await discord("GET", `/channels/${canal.id}/messages?limit=100`);
+            const marca = (m) => m.content?.slice(0, 40) || m.embeds?.[0]?.title;
+            if (MODO === "lanzar" && previos.some((m) => m.author.id === yo.id && Date.parse(m.timestamp) >= HORA && marca(m) === marca(cuerpo))) {
+              return log(`#${canal.name}: ya estaba publicado, no se repite.`);
+            }
+            await discord("POST", `/channels/${canal.id}/messages`, {
+              ...cuerpo, allowed_mentions: { parse: [] }, nonce: `${MODO}-${clave}-${process.env.GITHUB_RUN_ID || 0}`.slice(0, 25), enforce_nonce: true,
+            });
+            log(`#${canal.name}: publicado (${clave}).`);
+          }
+
+          async function ensayo() {
+            const { yo, canales, version } = await revisar();
+            // Guarda el mismo titulo que ya tiene: comprueba el permiso sin cambiar nada.
+            await github("PATCH", `/repos/${REPO}/releases/${version.id}`, { name: version.name });
+            log("GitHub deja editar la version.");
+            const d = canales.download;
+            if (!(permisosDeTodos(d).deny & VER)) throw new Error(`#${d.name} no esta oculto para @everyone: no muestro el ensayo ahi. Ocultalo y proba de nuevo.`);
+            await mandar(yo, d, ANUNCIO, "anuncio");
+            await mandar(yo, d, FAQ, "faq");
+            await mandar(yo, d, VERSION, "version");
+            log(`ENSAYO OK. Mira los tres mensajes en #${d.name}. Se borran solos antes de abrir el canal.`);
+          }
+
+          async function lanzar() {
+            const falta = HORA - Date.now();
+            if (falta > ESPERA_MAXIMA) throw new Error("Es muy temprano: GitHub corta a las 6 horas. Lanzalo despues de las 18:20.");
+            if (Date.now() > VENCE) return log("La fecha ya paso: no hago nada.");
+            await revisar();
+            if (falta > 0) log(`Todo listo. Espero ${Math.round(falta / 60000)} minutos, hasta las 00:00.`);
+            while (Date.now() < HORA) await dormir(Math.min(HORA - Date.now(), 600e3));
+
+            const { yo, canales, version } = await revisar();
+            await github("PATCH", `/repos/${REPO}/releases/${version.id}`, { name: TITULO, body: NOTAS, prerelease: false, draft: false, make_latest: "true" });
+            // Sin esto el enlace del anuncio bajaria la 0.1.1.
+            for (let i = 0; (await github("GET", `/repos/${REPO}/releases/latest`)).tag_name !== TAG; i++) {
+              if (i >= 60) throw new Error("GitHub no muestra la 0.3.1 como la ultima. No anuncio nada.");
+              await dormir(2000);
+            }
+            log(`${TAG} ya es la version oficial.`);
+
+            await mandar(yo, canales.anuncio, ANUNCIO, "anuncio");
+            await mandar(yo, canales.faq, FAQ, "faq");
+
+            const d = canales.download;
+            for (const m of await discord("GET", `/channels/${d.id}/messages?limit=100`)) {
+              if (m.author.id === yo.id && Date.parse(m.timestamp) < HORA) await discord("DELETE", `/channels/${d.id}/messages/${m.id}`);
+            }
+            const { allow, deny } = permisosDeTodos(d);
+            await discord("PUT", `/channels/${d.id}/permissions/${SERVIDOR}`, {
+              type: 0, allow: String((allow | VER | HISTORIAL) & ~ESCRIBIR), deny: String((deny & ~(VER | HISTORIAL)) | ESCRIBIR),
+            });
+            log(`#${d.name}: ahora lo ven todos (solo lectura).`);
+            await mandar(yo, d, VERSION, "version");
+            log("LANZADO.");
+          }
+
+          if (MODO === "ensayo") await ensayo();
+          else if (MODO === "lanzar") await lanzar();
+          else throw new Error("MODO tiene que ser ensayo o lanzar.");
+          FIN
+          node lanzar.mjs
+        env:
+          MODO: ${{ inputs.modo || 'lanzar' }}
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
